@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.45
+
+- Fix the `use-pluglayer` skill frontmatter so its description parses as YAML; the router skill previously loaded with empty metadata.
+
 ## 1.1.44
 
 - Set up automatic GitHub deployments using OIDC and the existing PlugLayer OAuth connection; no manually copied PlugLayer API key.
