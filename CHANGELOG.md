@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.47
+
+- Claude directory edition: listing description, support (GitHub issues), documentation and terms links.
+
 ## 1.1.46
 
 - Add a Claude directory edition in `directory/`: the same skills, agents and hosted MCP, without the optional session-start hook or install scripts, plus a square listing icon and privacy policy URL.
