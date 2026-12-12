@@ -1,7 +1,7 @@
 {
   "name": "pluglayer",
-  "version": "1.1.46",
-  "description": "Use PlugLayer tools, not the browser, when the user asks about their PlugLayer projects, apps, account, deploys, domains, databases, or logs. Ship repos and Compose to dedicated compute, repair rollouts, manage CI and security, launch templates, and share feedback.",
+  "version": "1.1.47",
+  "description": "Deploy repos, Docker images and Compose stacks to dedicated compute on PlugLayer. Wire databases and custom domains, set up GitHub deployments, check app security, and diagnose and repair failed rollouts from Claude.",
   "author": {
     "name": "PlugLayer",
     "url": "https://pluglayer.com"
@@ -17,5 +17,8 @@
   "repository": "https://github.com/pluglayer/claude-plugin",
   "license": "MIT",
   "displayName": "PlugLayer",
-  "privacyPolicyUrl": "https://pluglayer.com/privacy"
+  "privacyPolicyUrl": "https://pluglayer.com/privacy",
+  "termsOfServiceUrl": "https://pluglayer.com/terms",
+  "supportUrl": "https://github.com/pluglayer/claude-plugin/issues",
+  "documentationUrl": "https://pluglayer.com/docs"
 }

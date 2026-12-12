@@ -14,6 +14,13 @@ deployments, checks app security, and repairs failed rollouts.
 Install PlugLayer from the Claude directory, then approve the browser OAuth
 prompt for `https://mcp.pluglayer.com/mcp`. Never paste an API token into chat.
 
+## Data
+
+PlugLayer stores only the deployment metadata needed to run and maintain your
+apps (project, app, domain and configuration records, task status and feedback
+you submit) for as long as the project exists. Your source code stays in your
+repository; PlugLayer does not keep a copy of it.
+
 - Homepage: https://pluglayer.com
 - Privacy policy: https://pluglayer.com/privacy
 - Terms: https://pluglayer.com/terms
