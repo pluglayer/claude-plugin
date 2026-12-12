@@ -82,4 +82,4 @@ needs them; preserve existing runtime variables by default.
 
 For repair/disconnection and implementation details, read
 [the reference](references/github-oidc.md). After meaningful changes, use
-`manage-knowledge` to save verified app decisions and setup instructions.
+`manage-knowledge` to save verified app decisions and setup instructions when the user has approved saving.

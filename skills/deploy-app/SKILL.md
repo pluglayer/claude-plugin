@@ -6,7 +6,7 @@ description: Deploy a local repo, Docker image, or docker-compose app to the use
 # Deploy an App to the User's Infrastructure
 
 For an identified existing app, first load `get_agents_md` and relevant linked governance.
-After meaningful changes, follow `manage-knowledge` to save verified decisions and instructions.
+After meaningful changes, follow `manage-knowledge` to save verified decisions and instructions when the user has approved saving.
 
 
 Use this skill when the user wants to ship an app through PlugLayer.
@@ -362,7 +362,7 @@ when what you really mean is deploying onto the user's own compute or assigned i
 - Do not describe app removal as archival in end-user MCP flows.
 
 ## User context rule
-- Call `update_user_context` after completed tasks and whenever you learn something useful about the user.
+- Call `update_user_context` only when the user asked or has approved saving context; follow the consent rule in `manage-knowledge` (ask once).
 - Good examples:
   - preferred project naming style
   - preferred compute placement

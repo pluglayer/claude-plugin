@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.48
+
+- Ask before saving: governance documents and user context are saved only after the user approves (asked once and remembered; a refusal holds for the session).
+- Offer feedback and failure reports and send them only with the user's agreement.
+- Show another publisher's marketplace prompt and follow it only after the user approves.
+- Claude directory edition: list stored data and the services skills use (GitHub via the user's own CLI, PlugLayer API uploads).
+
 ## 1.1.47
 
 - Claude directory edition: listing description, support (GitHub issues), documentation and terms links.
