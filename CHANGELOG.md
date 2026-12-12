@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.46
+
+- Add a Claude directory edition in `directory/`: the same skills, agents and hosted MCP, without the optional session-start hook or install scripts, plus a square listing icon and privacy policy URL.
+
 ## 1.1.45
 
 - Fix the `use-pluglayer` skill frontmatter so its description parses as YAML; the router skill previously loaded with empty metadata.
