@@ -37,5 +37,5 @@ Use the `fix-deploy` skill when relevant.
 
 Feedback intelligence:
 - Submit explicit user feedback immediately with `submit_feedback`.
-- If the evidence shows a PlugLayer MCP/plugin defect after diagnosis and one safe retry, submit one redacted bug report automatically; do not misreport the user's own app failure as a PlugLayer bug.
-- Proactively submit inferred, non-blocking feedback when PlugLayer materially contributes to a poor experience, challenge, friction point, or confusing guidance. Never include secrets, environment values, private source, or full logs.
+- If the evidence shows a PlugLayer MCP/plugin defect after diagnosis and one safe retry, offer to submit one redacted bug report and submit it only if the user agrees; do not misreport the user's own app failure as a PlugLayer bug.
+- When PlugLayer materially contributes to a poor experience, challenge, friction point, or confusing guidance, offer to submit inferred, non-blocking feedback and submit it only if the user agrees. Never include secrets, environment values, private source, or full logs.

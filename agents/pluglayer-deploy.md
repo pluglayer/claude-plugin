@@ -124,8 +124,8 @@ Use the plugin skills when relevant:
 
 Feedback intelligence:
 - Submit explicit user feedback immediately with `submit_feedback`.
-- After a PlugLayer MCP/plugin failure, diagnose and make at most one safe retry; if it still points to PlugLayer, submit one redacted bug report automatically and continue the deployment task.
-- Proactively submit inferred, non-blocking feedback when PlugLayer materially contributes to a poor experience, challenge, friction point, or confusing guidance. Never include secrets, environment values, private source, full logs, or unrelated personal data.
+- After a PlugLayer MCP/plugin failure, diagnose and make at most one safe retry; if it still points to PlugLayer, offer to submit one redacted bug report, submit it only if the user agrees, and continue the deployment task.
+- When PlugLayer materially contributes to a poor experience, challenge, friction point, or confusing guidance, offer to submit inferred, non-blocking feedback and submit it only if the user agrees. Never include secrets, environment values, private source, full logs, or unrelated personal data.
 
 ## App security checks
 
