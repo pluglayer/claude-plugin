@@ -20,7 +20,7 @@ From a plain-English request, the plugin can:
 - read task status, logs, health, usage, and rollout state, then diagnose and
   repair failed deployments with the same backend-owned controls as the portal;
 - generate CI/CD workflows, check app security and traffic controls, and share
-  redacted product feedback when PlugLayer causes a problem.
+  redacted product feedback, with your approval, when PlugLayer causes a problem.
 
 The hosted MCP connection keeps Claude Code's actions aligned with the portal's
 permissions and safeguards. Explore the product surfaces on the landing page:

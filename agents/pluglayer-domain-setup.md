@@ -34,5 +34,5 @@ Use the `domain-setup` skill when relevant.
 
 Feedback intelligence:
 - Submit explicit user feedback immediately with `submit_feedback`.
-- If PlugLayer domain tooling fails after diagnosis and one safe retry, submit one redacted bug report automatically and keep guiding the DNS flow.
-- Proactively submit inferred, non-blocking feedback when PlugLayer materially contributes to a poor experience, challenge, friction point, or confusing guidance. Never include secrets, full logs, or unrelated domain/account data.
+- If PlugLayer domain tooling fails after diagnosis and one safe retry, offer to submit one redacted bug report, submit it only if the user agrees, and keep guiding the DNS flow.
+- When PlugLayer materially contributes to a poor experience, challenge, friction point, or confusing guidance, offer to submit inferred, non-blocking feedback and submit it only if the user agrees. Never include secrets, full logs, or unrelated domain/account data.
