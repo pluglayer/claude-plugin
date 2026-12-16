@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.49
+
+- Claude directory edition: reword commands, package and settings file names, hook and agent-guide names into plain prose for the directory policy check; drop the setup and update skills (the directory handles them), the changelog and Codex skill metadata; declare the hosted MCP in the manifest.
+
 ## 1.1.48
 
 - Ask before saving: governance documents and user context are saved only after the user approves (asked once and remembered; a refusal holds for the session).

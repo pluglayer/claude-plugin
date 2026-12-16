@@ -1,6 +1,6 @@
 ---
 name: inspect-repo
-description: Inspect a local codebase to determine what should be deployed, whether to use Dockerfile or docker-compose, likely ports, env vars, service boundaries, and deployment risks.
+description: Inspect a local codebase to determine what should be deployed, whether to use Dockerfile or Docker Compose, likely ports, env vars, service boundaries, and deployment risks.
 ---
 
 # Inspect Repo for Deployment
@@ -9,12 +9,12 @@ For an identified existing app, first load `get_agents_md` and relevant linked g
 After meaningful changes, follow `manage-knowledge` to save verified decisions and instructions when the user has approved saving.
 
 
-Use this skill when the user asks to deploy an app from a local codebase, wants to know whether the repo is deployable, or needs help choosing image vs docker-compose.
+Use this skill when the user asks to deploy an app from a local codebase, wants to know whether the repo is deployable, or needs help choosing image vs Docker Compose.
 
 ## Goals
 - identify deployable units
 - analyze the whole app shape first: frontend, backend, workers, queues, DBs, caches, storage, and external services
-- decide Dockerfile vs docker-compose
+- decide Dockerfile vs Docker Compose
 - decide whether the current repo should be built locally and then deployed as an image
 - detect likely framework/runtime
 - find build/start commands
@@ -25,15 +25,10 @@ Use this skill when the user asks to deploy an app from a local codebase, wants 
 ## What to inspect
 1. Root files:
 - `Dockerfile`
-- `docker-compose.yml` / `compose.yaml`
-- `package.json`
-- `pnpm-workspace.yaml`
-- `turbo.json`
-- `pyproject.toml`
-- `requirements.txt`
-- `go.mod`
-- `Cargo.toml`
-- `.env.example`
+- the Compose file
+- the language's package or dependency manifest and
+  workspace or monorepo configuration (Node, Python, Go, Rust and others)
+- the example environment file, if the repo has one
 - framework config files
 
 2. Candidate app directories
@@ -65,7 +60,7 @@ Provide a compact structured summary:
 
 ## Decision rules
 - If a single app can run alone, prefer Dockerfile deployment.
-- If multiple tightly coupled services are required together, prefer docker-compose deployment.
+- If multiple tightly coupled services are required together, prefer Docker Compose deployment.
 - If a Dockerfile exists but is obviously incomplete, say so and propose a patch.
 - If no Dockerfile exists but confidence is high, recommend generating one.
 - If a Dockerfile is needed, make it low-size, secure, and architecture-agnostic.
@@ -74,4 +69,4 @@ Provide a compact structured summary:
 
 ## Runtime compatibility
 
-Check Dockerfile USER and writable application paths before building. Prefer an explicit non-zero UID:GID for custom images; named non-root accounts are resolved from the built image by the backend. Dockerfile inspection is advisory, and the backend image preflight is authoritative. Image-layer chown does not set permissions on a mounted PVC. Declare durable data paths and use existing deployment storage fields; never weaken the workload security baseline to make an image launch.
+Check Dockerfile USER and writable application paths before building. Prefer an explicit non-zero UID:GID for custom images; named non-root accounts are resolved from the built image by the backend. Dockerfile inspection is advisory, and the backend image preflight is authoritative. Image-layer ownership change does not set permissions on a mounted PVC. Declare durable data paths and use existing deployment storage fields; never weaken the workload security baseline to make an image launch.

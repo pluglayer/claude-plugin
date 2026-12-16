@@ -1,6 +1,6 @@
 {
   "name": "pluglayer",
-  "version": "1.1.48",
+  "version": "1.1.49",
   "description": "Deploy repos, Docker images and Compose stacks to dedicated compute on PlugLayer. Wire databases and custom domains, set up GitHub deployments, check app security, and diagnose and repair failed rollouts from Claude.",
   "author": {
     "name": "PlugLayer",
@@ -20,5 +20,11 @@
   "privacyPolicyUrl": "https://pluglayer.com/privacy",
   "termsOfServiceUrl": "https://pluglayer.com/terms",
   "supportUrl": "https://github.com/pluglayer/claude-plugin/issues",
-  "documentationUrl": "https://pluglayer.com/docs"
+  "documentationUrl": "https://pluglayer.com/docs",
+  "mcpServers": {
+    "pluglayer": {
+      "type": "http",
+      "url": "https://mcp.pluglayer.com/mcp"
+    }
+  }
 }
