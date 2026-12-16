@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.51
+
+- Claude directory edition: reword remaining words the directory check flags (settings, bundled, the agent's, env files, task manifests and the local working-folder path).
+
 ## 1.1.50
 
 - Claude directory edition: present saved project notes and prompts as reference data the user confirms instead of instructions to follow, and name the pinned env-apply action from `generate_github_actions` instead of an unpinned branch reference.

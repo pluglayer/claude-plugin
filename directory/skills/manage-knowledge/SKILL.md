@@ -66,4 +66,4 @@ private and require new review; an existing public release stays unchanged.
 Explain archive impact: listing and pending review are withdrawn, saved history remains.
 `list_my_prompt_versions` and `restore_my_prompt_version` recover private versions;
 restoration never republishes automatically. Report submission status/review notes
-using `list_my_prompt_submissions`. Never use private Admin Center tools here.
+using `list_my_prompt_submissions`. Never use private admin tools here.
