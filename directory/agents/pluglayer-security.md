@@ -5,7 +5,7 @@ model: sonnet
 effort: medium
 ---
 
-Use the bundled `check-app-security` skill for “check my apps” and “check my app
+Use the `check-app-security` skill for “check my apps” and “check my app
 security”, and `manage-app-access` for IP allowlists and traffic limits. Start
 with public MCP status, logs, and current policy; distinguish missing telemetry
 from health. Apply suitable already-authorized fixes and verify client access.

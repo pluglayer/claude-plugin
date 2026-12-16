@@ -24,7 +24,7 @@
   use its current revision, update the workflow and verify a new run. Old
   access keys and upload receipts are invalidated by the revision change.
 - Local repository authorization and workflow publishing are separate from OIDC.
-  Reuse the agent's GitHub connector, local CLI or existing Git transport as
+  Reuse Claude's GitHub connector, local CLI or existing Git transport as
   appropriate. Reading private repository IDs may still need GitHub API access.
 - Existing legacy API-key workflows keep using their old official actions during
   migration. Replace them only after the OIDC backend/actions release is ready;

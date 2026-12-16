@@ -26,10 +26,10 @@ Use this skill when the user asks to deploy an app from a local codebase, wants 
 1. Root files:
 - `Dockerfile`
 - the Compose file
-- the language's package or dependency manifest and
-  workspace or monorepo configuration (Node, Python, Go, Rust and others)
-- the example environment file, if the repo has one
-- framework config files
+- the files that declare the app's language, libraries and
+  start scripts, including monorepo layout (Node, Python, Go, Rust and others)
+- an example of the app's environment values, if the repo has one
+- framework configuration
 
 2. Candidate app directories
 - `apps/*`
