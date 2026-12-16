@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.50
+
+- Claude directory edition: present saved project notes and prompts as reference data the user confirms instead of instructions to follow, and name the pinned env-apply action from `generate_github_actions` instead of an unpinned branch reference.
+
 ## 1.1.49
 
 - Claude directory edition: reword commands, package and settings file names, hook and agent-guide names into plain prose for the directory policy check; drop the setup and update skills (the directory handles them), the changelog and Codex skill metadata; declare the hosted MCP in the manifest.
