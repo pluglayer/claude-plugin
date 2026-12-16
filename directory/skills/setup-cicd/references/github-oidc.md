@@ -5,11 +5,11 @@
 - Backend connections bind immutable repository and owner IDs, the exact branch,
   workflow path, project and app. The first signed run verifies those claims.
 - Configure/get/disconnect tools use the public owner-authorized backend routes.
-  Never issue deployment credentials through an MCP tool or retrieve a host token.
+  Never issue deployment access keys through an MCP tool or retrieve a host token.
 - The official `github/deploy-oidc` action authenticates, uploads in at most 4 MiB
   chunks, merges optional env, queues the same-app rollout and waits for its task.
-  It automatically renews short-lived credentials for long uploads/polling.
-- Runtime credentials are limited to one app and run. Backend-owned receipts bind
+  It automatically renews short-lived access keys for long uploads/polling.
+- Runtime access keys are limited to one app and run. Backend-owned receipts bind
   uploads/tasks to that run. No account inventory, env reads, terminal, app
   removal, policy administration or arbitrary registry selection is granted.
 - Exact branch push events only in this release; custom OIDC subjects, environments,
@@ -18,11 +18,11 @@
   blindly repeating a deployment after an ambiguous transport failure.
 - Use `get_github_deployment` for status and revision. For a user-requested
   disconnection call `disconnect_github_deployment(app_id, expected_revision)`.
-  This invalidates CI credentials and future exchanges; it does not stop the
+  This invalidates CI access keys and future exchanges; it does not stop the
   running app or cancel an already accepted deployment.
 - When changing repository, branch or workflow, inspect the existing connection,
   use its current revision, update the workflow and verify a new run. Old
-  credentials and upload receipts are invalidated by the revision change.
+  access keys and upload receipts are invalidated by the revision change.
 - Local repository authorization and workflow publishing are separate from OIDC.
   Reuse the agent's GitHub connector, local CLI or existing Git transport as
   appropriate. Reading private repository IDs may still need GitHub API access.

@@ -21,7 +21,7 @@ Never save conversation transcripts, secrets, or runtime env values.
 Resolve the exact app, then call `get_agents_md` before changing its code or deployment.
 Read only relevant linked files with `get_governance` or list paths with
 `list_governance_files`. Paths are virtual app-owned paths, never server/local paths.
-If not initialized and saving is approved, create a concise `/AGENTS.md` linking architecture, development
+If not initialized and saving is approved, create the concise root index that `get_agents_md` reads, linking architecture, development
 and operations files using `sync_governance(expected_revision=0)` when app work
 provides enough verified facts. Do not invent missing facts.
 After meaningful changes, when saving is approved, update affected documents together with `sync_governance`,
@@ -59,7 +59,7 @@ Create private prompts with `create_my_prompt`; use stable readable IDs such as
 readable ID, never an opaque random UUID. Update complete content from `get_prompt`
 and preserve variable definitions/tags using `update_my_prompt`.
 `get_prompt_launcher` returns exactly `@pluglayer prompt:<slug>`; append no version,
-credentials, explanation or instruction body to the copied value.
+access keys, explanation or instruction body to the copied value.
 Only the owner can access private prompts. Knowing an ID grants no access.
 Submit only when the user asks to publish/share/submit: `submit_my_prompt` shares
 the current immutable snapshot with reviewers. Approval is admin-owned. Edits remain

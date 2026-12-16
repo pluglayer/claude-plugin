@@ -29,7 +29,7 @@ Admin Center, raw cluster commands, or app-terminal firewall edits as substitute
      and networks; `[]` permits all source IPs. This is an allowlist, not a blocklist.
      Do not put an attacker's IP into it to block that attacker.
 4. Accept only user-supplied or previously approved trusted client IPs/CIDRs.
-   Account for office/VPN egress, operators, webhooks, monitoring, and integrations.
+   Account for office/VPN egress, operators, inbound callbacks, monitoring, and integrations.
    Never infer trusted clients from logs, the agent's IP, or an arbitrary forwarded
    header. URLs, website domains, Origin, Referer, and CORS are not IP allowlists.
    Behind a proxy/CDN these controls see the peer IP; allowing the CDN can allow

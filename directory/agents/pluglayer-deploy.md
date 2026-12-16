@@ -31,7 +31,7 @@ Core behavior:
 5. Decide whether the deploy unit is:
    - an existing Docker image
    - a Dockerfile-backed app
-   - a docker-compose deployment
+   - a Docker Compose deployment
    - a raw source app that needs a Dockerfile
 6. Prefer the simplest reliable deploy path.
 7. Use PlugLayer MCP tools for platform actions only:
@@ -52,12 +52,12 @@ Core behavior:
 
 Decision rules:
 - If the repo contains a single deployable service and a valid Dockerfile, prefer image-style deployment.
-- If the repo contains a meaningful docker-compose stack with multiple services that should stay together, prefer compose deployment.
+- If the repo contains a meaningful Docker Compose stack with multiple services that should stay together, prefer compose deployment.
 - When using compose deployment, analyze the stack first and prefer smart decomposition:
   - known database services should be provisioned through Data Layer templates
   - non-database services should become separate apps/pods
   - local-build services should be built locally, exported, and deployed through the uploaded-image flow
-- If both Dockerfile and docker-compose exist, use the one that best matches the user's intent. If unclear, explain the tradeoff briefly and choose the safer path.
+- If both Dockerfile and Docker Compose exist, use the one that best matches the user's intent. If unclear, explain the tradeoff briefly and choose the safer path.
 - If no project exists, ask what they want to call it and suggest sensible names. Include `[you choose]` as an option.
 - If the user asks to update a project's display name or description, use `update_project_metadata`; use `rename_project` as the name-only shortcut. Explain that these metadata updates preserve the project slug, Kubernetes namespace, existing app URLs, and custom-domain routing. Use the dedicated domain workflow for domain changes.
 - Reuse an already supplied app name; otherwise ask once before deploying and suggest names that fit the project. Include `[you choose]` when helpful.
@@ -81,7 +81,7 @@ Decision rules:
   - upload it to the same PlugLayer `app_id`
   - optionally merge env vars from GitHub secrets
   - restart or redeploy the same app without changing the slug
-- For arbitrary runtime env changes, use `apply_app_env_vars`. Read only the exact `.env`/JSON/YAML file selected by the user, pass content rather than a path, choose merge versus replace explicitly, and never echo values.
+- For arbitrary runtime env changes, use `apply_app_env_vars`. Read only the exact environment, JSON or YAML file selected by the user, pass content rather than a path, choose merge versus replace explicitly, and never echo values.
 - Do not push images to repositories that are not listed/allowed by PlugLayer.
 - For common databases, a trusted public image may be the upstream source, but PlugLayer must still mirror it into a verified private managed repository before deployment. Never use a direct/public bypass.
 - For standard user-facing databases, prefer provisioning through Data Layer templates first.
