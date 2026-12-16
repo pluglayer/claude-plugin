@@ -28,18 +28,19 @@ Do not ask for repeated permission when the user already requested this setup.
    user's machine; do not use hosted `inspect_local_github_repo` for that.
 3. Reuse available GitHub access. Read the exact repository name, numeric
    repository ID, numeric owner ID and default branch from GitHub's authenticated
-   repository metadata. With local GitHub CLI:
-   `gh api repos/OWNER/REPO --jq '{repository:.full_name,repository_id:.id,repository_owner_id:.owner.id,branch:.default_branch,push:.permissions.push}'`.
+   repository metadata (the repository API through the user's signed-in GitHub
+   CLI or connected GitHub tools): full name, id, owner id, default branch and
+   push permission.
    Use IDs as strings in MCP calls. Check permission to publish workflow changes.
 4. If GitHub authentication is missing and the CLI is available, explain:
    “I need GitHub access to publish your deployment workflow. I’ll open GitHub
    sign-in. Complete the browser authorization, and I’ll continue setup.”
-   Use `gh auth login --web --scopes workflow`. The user may enter a temporary
-   device code directly on GitHub. Never request a personal access token, copy
-   an OAuth token, run `gh auth token`, or put credentials into chat or a workflow.
-   Existing insufficient CLI scopes can use `gh auth refresh --scopes workflow`.
+   Start the GitHub CLI's browser sign-in with the workflow scope. The user may
+   enter a temporary device code directly on GitHub. Never request a personal
+   access token, copy or print an OAuth token, or put access keys into chat or a
+   workflow. If existing CLI access lacks the workflow scope, refresh it the same way.
    A hosted agent needs its GitHub connector; if unavailable, report that precise
-   prerequisite. Do not silently install local tooling or invent repository IDs.
+   prerequisite. Do not silently add local tooling or invent repository IDs.
 5. Call `configure_github_deployment(app_id, repository, repository_id,
    repository_owner_id, branch, workflow_path, expected_revision)`.
    For an existing change, use the revision returned by the read; inspect any

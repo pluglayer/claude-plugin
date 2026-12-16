@@ -1,6 +1,6 @@
 ---
 name: deploy-app
-description: Deploy a local repo, Docker image, or docker-compose app to the user's infrastructure on PlugLayer using the PlugLayer MCP tools.
+description: Deploy a local repo, Docker image, or Docker Compose app to the user's infrastructure on PlugLayer using the PlugLayer MCP tools.
 ---
 
 # Deploy an App to the User's Infrastructure
@@ -87,7 +87,7 @@ If the app is already deployed and the local repo has git plus a GitHub `origin`
 13. Decide deploy type:
    - local build + image deploy when the current repo should be shipped now
    - Docker image when an image already exists in an allowed listed repository
-   - smart docker-compose decomposition when multiple services should run together
+   - smart Docker Compose decomposition when multiple services should run together
    - trusted upstream image for standard databases; PlugLayer still mirrors it into a verified private managed repository before deployment
    - Data Layer provisioning when the user needs a database template such as MongoDB, Postgres, MySQL, or Redis
 14. Deploy.
@@ -130,7 +130,7 @@ When the user needs any database or asks whether one already exists:
    - offer to update the dependent app env vars with those values
 
 ## Smart compose workflow
-When the user provides a docker-compose stack:
+When the user provides a Docker Compose stack:
 
 1. Analyze the compose file before deploying it.
 2. Split it into separate deploy units instead of treating the whole compose file as one app.
@@ -139,13 +139,13 @@ When the user provides a docker-compose stack:
    - keep the original compose service name as the PlugLayer app name when possible so inter-service DNS still makes sense
 4. For non-database services with pullable images:
    - deploy each service as its own separate app/pod
-   - prefer preserving the single-service compose definition when the service uses compose-specific behavior such as `command`, volumes, or post-deploy hooks
+   - prefer preserving the single-service compose definition when the service uses compose-specific behavior such as `command`, volumes, or post-deploy steps
 5. For services that use local Docker builds:
    - build them locally first with the compose local-build command helper
    - do a local smoke-test build/run before upload
    - export them as architecture-agnostic OCI archives
    - deploy them through the uploaded-image flow as separate apps
-   - when available, use the compose local-build command helper to generate the exact `docker buildx`, smoke-test, and archive export commands per service
+   - when available, use the compose local-build command helper to generate the exact image build, smoke-test, and archive export commands per service
 6. Before deploying non-database services from compose, make sure any env vars that should point at the newly provisioned databases are rewritten from the real Data Layer connection details instead of the original compose-local hostnames.
 7. Before deploying local-build services from compose, make sure startup command overrides, ports, and env vars are carried over into the uploaded-image deploy request.
 
@@ -273,8 +273,8 @@ Do not push images to any repository that is not listed by PlugLayer.
 - Remind the user that env vars can be updated later by asking to update them.
 - When only env vars change, explain that the app will restart/redeploy.
 - Use `apply_app_env_vars` for arbitrary runtime updates. It accepts a direct key/value object or dotenv/`KEY=VALUE`, JSON, or YAML content, supports merge or full replacement, and never returns values.
-- If the user selects a local `.env` or config file, read that exact file with the host's normal file tools and pass its content to MCP; never pass a filesystem path to MCP, scan for unrelated env files, interpolate `$VARS`, or echo secret values.
-- For GitHub CI, use `pluglayer/actions/github/apply-env-and-restart@main`; prefer a masked `env_json` secret, or an explicitly created runner `env_file`, and never commit a production `.env` file.
+- If the user selects a local environment or config file, read that exact file with the host's normal file tools and pass its content to MCP; never pass a filesystem path to MCP, scan for unrelated env files, expand variable references, or echo secret values.
+- For GitHub CI, use `pluglayer/actions/github/apply-env-and-restart@main`; prefer a masked `env_json` secret, or an explicitly created runner `env_file`, and never commit a production environment file.
 - After a successful deploy, look at the other apps in the project and suggest concrete env updates when one app now depends on another.
 - For databases, fetch the concrete connection details after provisioning and offer to update dependent backend/frontend apps with those exact values.
 - Before assigning or changing a PlugLayer slug, check that it is available in the target project.
@@ -385,7 +385,7 @@ Always summarize:
 
 ## Runtime identity and persistent storage
 
-The backend validates the exact image before rollout, resolves named non-root users to numeric UID/GID, and grants group write access only to app-owned PVCs. Retain non-root execution and the security baseline. For custom root-start images, fix the Dockerfile and its writable paths or choose a compatible non-root image; never advise disabling policy or chmod 777. Select storage size/mount path through the existing deploy tools. Preserve the app record, PVC and storage group on redeploy. A successful readiness check is not a persistence test: write application data, restart, and confirm it survives before claiming persistence is verified.
+The backend validates the exact image before rollout, resolves named non-root users to numeric UID/GID, and grants group write access only to app-owned PVCs. Retain non-root execution and the security baseline. For custom root-start images, fix the Dockerfile and its writable paths or choose a compatible non-root image; never advise disabling policy or world-writable permissions. Select storage size/mount path through the existing deploy tools. Preserve the app record, PVC and storage group on redeploy. A successful readiness check is not a persistence test: write application data, restart, and confirm it survives before claiming persistence is verified.
 
 ## Connection values
 
