@@ -7,7 +7,7 @@ description: Configure PlugLayer app IP allowlists, HTTP rate limits, and TCP co
 
 Use public PlugLayer MCP `get_app_access_policy` and `update_app_access_policy`.
 The backend owns permissions, validation, and ingress enforcement. Do not use
-Admin Center, raw cluster commands, or app-terminal firewall edits as substitutes.
+private admin tools, raw cluster commands, or app-terminal firewall edits as substitutes.
 
 ## Read and choose the control
 
@@ -30,14 +30,14 @@ Admin Center, raw cluster commands, or app-terminal firewall edits as substitute
      Do not put an attacker's IP into it to block that attacker.
 4. Accept only user-supplied or previously approved trusted client IPs/CIDRs.
    Account for office/VPN egress, operators, inbound callbacks, monitoring, and integrations.
-   Never infer trusted clients from logs, the agent's IP, or an arbitrary forwarded
+   Never infer trusted clients from logs, your own IP, or an arbitrary forwarded
    header. URLs, website domains, Origin, Referer, and CORS are not IP allowlists.
    Behind a proxy/CDN these controls see the peer IP; allowing the CDN can allow
    all of its visitors, and rate limiting that shared IP can throttle legitimate users.
 
 ## Apply within the user's scope
 
-- An explicit settings request or existing authorization to fix suitable issues
+- An explicit request to change these controls or existing authorization to fix suitable issues
   permits the requested change. Do not ask again for an already agreed app/policy.
   A check-only request authorizes inspection and a concrete proposal. Finish the
   diagnosis first, then ask only for missing authorization or trusted CIDRs.
@@ -60,8 +60,8 @@ Admin Center, raw cluster commands, or app-terminal firewall edits as substitute
 - Recheck `get_deployment_status` and a bounded `get_app_logs` sample. When possible,
   make a few benign requests from a known intended client and check an already
   available excluded client. Do not load-test, spoof IP headers, probe third-party
-  hosts, or claim a denied client was tested from the agent's own network.
-- Separate saved settings, backend route readback, and observed client behavior.
+  hosts, or claim a denied client was tested from your own network.
+- Separate the saved policy, backend route readback, and observed client behavior.
   A quiet/healthy pod or accepted save alone does not prove abuse stopped.
 - If legitimate clients regress after this change, restore the captured prior
   policy within the authorized rollback scope and verify it. Re-read first; if
@@ -70,4 +70,4 @@ Admin Center, raw cluster commands, or app-terminal firewall edits as substitute
   do not loop writes or keep tightening controls. Report what is known and stop
   further mutations if state cannot be established. If tools/routes are missing,
   report the MCP/backend release mismatch and guide the user to the app's Security
-  settings in the portal, without pretending the change was applied.
+  page in the portal, without pretending the change was applied.

@@ -1,6 +1,6 @@
 {
   "name": "pluglayer",
-  "version": "1.1.50",
+  "version": "1.1.51",
   "description": "Deploy repos, Docker images and Compose stacks to dedicated compute on PlugLayer. Wire databases and custom domains, set up GitHub deployments, check app security, and diagnose and repair failed rollouts from Claude.",
   "author": {
     "name": "PlugLayer",

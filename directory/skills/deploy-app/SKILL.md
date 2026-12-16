@@ -160,7 +160,7 @@ When the user provides a Docker Compose stack:
 - port is known
 - app binds in a network-safe way
 - env vars are accounted for
-- Dockerfile and env file are detected, created if needed, and tested locally when the repo is being built locally
+- Dockerfile and environment values are detected, created if needed, and tested locally when the repo is being built locally
 - destination registry is one of the listed allowed repositories/registries
 
 ## PlugLayer MCP actions to prefer
@@ -209,7 +209,7 @@ MCP exposes no admin-only functions. Stay within end-user actions only.
 For current-repo deployments:
 
 1. inspect the codebase
-2. detect whether a Dockerfile and env file already exist and whether they are correct for production deployment
+2. detect whether a Dockerfile and environment values already exist and whether they are correct for production deployment
 3. build or improve the Dockerfile so it is:
    - optimized for low size
    - architecture-agnostic
@@ -221,32 +221,32 @@ For current-repo deployments:
    - otherwise ask or clearly inform the user
 5. build the image locally
 6. test the image locally before pushing it
-7. keep temporary deployment files inside `.pluglayer/` in the local repo
-8. if the image only exists locally, export it as an OCI archive into `.pluglayer/` and upload it with the flow below
+7. keep temporary deployment files inside the repo's local PlugLayer working folder
+8. if the image only exists locally, export it as an OCI archive into the repo's local PlugLayer working folder and upload it with the flow below
 9. use plain `deploy_image` only when the source image is already pullable from an allowed listed repository
 10. after push/deploy, perform full cleanup for artifacts created during this task:
    - delete the temporary image archive
-   - delete any other temporary files in `.pluglayer/`
+   - delete any other temporary files in the repo's local PlugLayer working folder
    - remove only local Docker images that use the PlugLayer temporary tag convention and are recorded by the current task
    - remove only task-specific stopped containers, dangling layers, and other Docker artifacts created by this PlugLayer workflow when they are recorded by the current task
    - required image tag convention for PlugLayer-generated local images: `pluglayer-tmp/<repo-or-project-slug>:task-<task-id>-<service-slug>`
-   - required archive/export convention: store task exports only under `.pluglayer/images/<task-id>/<service-slug>.oci.tar`
-   - required ownership record: write or maintain a task manifest under `.pluglayer/manifests/<task-id>.json` listing every temporary image tag, container name, and archive path created by that task
+   - required archive/export convention: store task exports only under the working folder's images area, one OCI archive per task id and service
+   - required ownership record: keep a per-task record in the repo's local PlugLayer working folder, named by task id, listing every temporary image tag, container name, and archive path created by that task
    - an image is eligible for cleanup only when both conditions are true:
      1. its tag matches the exact `pluglayer-tmp/...:task-...` convention
-     2. the same tag is listed in the current task manifest under `.pluglayer/manifests/<task-id>.json`
+     2. the same tag is listed in the current task's record
    - if either marker is missing, do not delete the image automatically
    - never run machine-wide Docker cleanup as routine deploy cleanup
    - never delete unrelated user images, containers, volumes, networks, or shared caches outside the scope of this PlugLayer task
 
 Cleanup is required. Finishing the deploy means cleaning both filesystem artifacts and Docker artifacts created for that deploy.
 Cleanup must stay scoped to PlugLayer-generated artifacts from the current task, not the user's broader Docker environment.
-Do not delete images based only on recency, size, repo similarity, or guesswork. Delete only by exact PlugLayer naming plus current-task manifest match.
+Do not delete images based only on recency, size, repo similarity, or guesswork. Delete only by exact PlugLayer naming plus current-task record match.
 
 ## Uploading a local image when MCP is hosted
 Hosted PlugLayer MCP runs on PlugLayer's servers. `upload_image_archive_and_deploy(image_archive_path=...)` can read a path only when the MCP process is on that same machine. Do not stop and tell the user the hosted server cannot read the archive.
 
-1. Export the OCI archive under `.pluglayer/` on the user's machine and record its exact byte size.
+1. Export the OCI archive under the repo's local PlugLayer working folder on the user's machine and record its exact byte size.
 2. Call `begin_local_image_upload` with that filename and size. Pass `project_id` for a new app, or `app_id` when the app already exists.
 3. From the local machine, PUT the archive in order to `{api_base_url}/v1/plugin/image-uploads/{upload_id}/chunks/{index}`. Send `X-Pluglayer-Upload-Token`, `X-Upload-Offset`, and `X-Chunk-SHA256`. Each chunk must be at most `chunk_size` bytes. Pass the token through an environment variable. Do not print it, put it on the command line, or include it in the user-visible reply.
 4. Call `complete_local_image_upload` with the same `upload_id` and the deploy or redeploy fields.
@@ -272,9 +272,9 @@ Do not push images to any repository that is not listed by PlugLayer.
 - If some env vars may differ in the deployed version, call that out clearly and confirm with the user.
 - Remind the user that env vars can be updated later by asking to update them.
 - When only env vars change, explain that the app will restart/redeploy.
-- Use `apply_app_env_vars` for arbitrary runtime updates. It accepts a direct key/value object or dotenv/`KEY=VALUE`, JSON, or YAML content, supports merge or full replacement, and never returns values.
-- If the user selects a local environment or config file, read that exact file with the host's normal file tools and pass its content to MCP; never pass a filesystem path to MCP, scan for unrelated env files, expand variable references, or echo secret values.
-- For GitHub CI, use the pinned env-apply action reference that `generate_github_actions` returns; prefer a masked `env_json` secret, or an explicitly created runner `env_file`, and never commit a production environment file.
+- Use `apply_app_env_vars` for arbitrary runtime updates. It accepts a direct key/value object or `KEY=VALUE` lines, JSON, or YAML content, supports merge or full replacement, and never returns values.
+- If the user points to a local file of environment values, read that exact file with the host's normal file tools and pass its content to MCP; never pass a filesystem path to MCP, look for other such files, expand variable references, or echo secret values.
+- For GitHub CI, use the pinned env-apply action reference that `generate_github_actions` returns; prefer a masked `env_json` secret, or an explicitly created runner-side values file, and never commit production values to the repository.
 - After a successful deploy, look at the other apps in the project and suggest concrete env updates when one app now depends on another.
 - For databases, fetch the concrete connection details after provisioning and offer to update dependent backend/frontend apps with those exact values.
 - Before assigning or changing a PlugLayer slug, check that it is available in the target project.

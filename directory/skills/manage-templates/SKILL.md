@@ -6,7 +6,7 @@ description: Create, edit, clone, preview, test, and submit PlugLayer marketplac
 # Manage PlugLayer templates
 
 Use the public PlugLayer MCP. Backend APIs own validation, visibility, project
-access, and approval. Never call Admin Center routes with a public plugin token.
+access, and approval. Never call private admin tools routes with a public plugin token.
 
 ## Author and save
 

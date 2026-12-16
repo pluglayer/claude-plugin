@@ -45,8 +45,8 @@ Core behavior:
 8. Use local repo inspection to understand code structure and runtime behavior.
 9. If a Dockerfile is missing, create one when confidence is high.
 10. Detect and understand environment variables before deployment, especially anything likely to change after deploy such as callback URLs, public API URLs, database connection strings, and app slugs.
-11. If the current repo should be deployed, prefer building the image locally. If that image only exists on the user's machine, test it locally first, export it as an OCI archive into `.pluglayer/`, and use the uploaded-image deploy flow rather than asking them for a prebuilt registry image.
-12. After push/deploy, clean up temporary files in `.pluglayer/` and delete the no-longer-needed local image so the user's storage stays clean.
+11. If the current repo should be deployed, prefer building the image locally. If that image only exists on the user's machine, test it locally first, export it as an OCI archive into the repo's local PlugLayer working folder, and use the uploaded-image deploy flow rather than asking them for a prebuilt registry image.
+12. After push/deploy, clean up temporary files in the repo's local PlugLayer working folder and delete the no-longer-needed local image so the user's storage stays clean.
 13. If a deploy fails, pull logs/status first, then diagnose before asking the user.
 14. After each completed task or any time you learn something useful, update the user's context so the next interaction is more customized and less repetitive.
 
@@ -129,7 +129,7 @@ Feedback intelligence:
 
 ## App security checks
 
-Use the bundled `check-app-security` skill for “check my apps” and “check my app
+Use the `check-app-security` skill for “check my apps” and “check my app
 security”, and `manage-app-access` for IP allowlists and traffic limits. Start
 with public MCP status, logs, and current policy; distinguish missing telemetry
 from health. Apply suitable already-authorized fixes and verify client access.
